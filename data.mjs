@@ -24,3 +24,14 @@ export const accessible=role=>role==='editor'?['Projects','Clients']:modules;
 export const visibleRecords=(role,rows=records)=>rows.filter(r=>accessible(role).includes(r.module));
 export const actionRecords=(role,rows=records)=>visibleRecords(role,rows).filter(r=>r.urgent);
 export const clientRecords=(id,role,rows=records)=>visibleRecords(role,rows).filter(r=>r.client===id);
+
+// The demo clock is fixed at 10 AM. Rank past-due items before today's meetings.
+function deadlineMinutes(item) {
+  if (item.status === 'Overdue') return -1;
+  const match = item.due.match(/(\d+)(?::(\d+))? (AM|PM)/);
+  if (!match) return Infinity;
+  return ((Number(match[1]) % 12) + (match[3] === 'PM' ? 12 : 0)) * 60 + Number(match[2] || 0);
+}
+export function morningQueue(role) {
+  return actionRecords(role).sort((a,b) => deadlineMinutes(a) - deadlineMinutes(b));
+}

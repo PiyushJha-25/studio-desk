@@ -8,3 +8,7 @@ assert(actionRecords('editor').every(r=>['Projects','Clients'].includes(r.module
 assert(clients.every(c=>c.message&&c.contact&&c.when));
 assert.equal(actionRecords('manager').length,9);
 console.log('All role and cross-app data checks passed.');
+import {morningQueue} from '../data.mjs';
+assert.deepEqual(morningQueue('manager').map(r=>r.id),['F-301','C-201','P-102','P-101','H-401','F-302','P-103','C-202','S-501']);
+assert.equal(morningQueue('editor').length,5);
+assert.equal(morningQueue('editor')[0].id,'C-201');

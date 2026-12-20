@@ -25,3 +25,6 @@ ChatGPT helped refine the compact layout after reviewing laptop screenshots and 
 ```sh
 node tests/data.test.mjs
 ```
+
+### Interaction shortcuts
+Press / on Home to search the current queue. Switch between List and Board to review deadlines or group actions by responsibility. Open any row to see its details. On a client brief, expand Call checklist to mark talking points reviewed. These marks are local to this browser and preview role. They do not change work status. Motion respects the system reduced-motion preference.

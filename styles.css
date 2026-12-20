@@ -60,3 +60,74 @@ h1{font-size:var(--h1);margin:3px 0}
  .record .detail{min-height:34px}.message-top{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Workspace interaction states */
+svg{vertical-align:middle}
+.nav-icon{display:grid;place-items:center;height:24px}
+.nav-link{transition:background .16s,transform .16s}
+.record{cursor:pointer}
+.record .detail{transition:transform .18s;color:var(--accent)}
+.record .small svg{width:15px;margin-right:3px;color:var(--accent)}
+.welcome{margin-bottom:12px}
+.finder{position:relative;max-width:100%}
+.finder input{padding-right:44px;width:min(273px,100%);height:38px}
+kbd{position:absolute;right:9px;top:7px;border:1px solid var(--line);padding:1px 7px;border-radius:5px;color:var(--muted);pointer-events:none}
+.hero.alert{background:linear-gradient(108deg,#122454,#203b89 46%,#3e57bb 78%,#1c3477);padding:17px 21px;box-shadow:0 5px 12px #142e701a}
+.hero h2{font-size:clamp(19px,1.8vw,27px)}
+.hero .button{box-shadow:0 3px 9px #10235544}
+.hero::before{display:none}
+.ribbon{position:absolute;inset:0 18% 0 44%;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 40%,#000 83%,transparent)}
+.ribbon i{width:56%;height:195%;position:absolute;left:calc(var(--n)*1.9%);top:-50%;border:1px solid #9ae6ffd6;border-radius:47%;transform:rotate(calc(var(--n)*4deg)) scaleY(.53) skewX(-16deg);opacity:.68}
+.ribbon i:nth-child(n+14){border-color:#ffceba}
+.hero .pulse{box-shadow:0 0 0 4px #ffac8026}
+.metric{padding:13px 17px;gap:8px;position:relative}
+.metric .label{font-size:13px;color:var(--ink,var(--text))}
+.metric .tone{font-size:32px}
+.metric[aria-pressed=true]{background:color-mix(in srgb,var(--soft) 52%,var(--panel));border-color:var(--color);box-shadow:inset 0 0 0 1px var(--color)}
+.meter{display:flex;gap:3px;width:90%;max-width:160px}
+.meter i{background:var(--line);border-radius:4px;height:5px;flex:1}
+.meter .lit{background:var(--color)}
+.switch{display:flex;align-items:center;gap:2px;background:var(--bg);padding:3px;border-radius:8px;border:1px solid var(--line)}
+.switch button{padding:5px 11px;border-radius:5px;color:var(--muted);font-size:12px}
+.switch [aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 4px #0002;font-weight:700}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding:14px;gap:12px;background:var(--bg)}
+.wait-row{transition:background .15s}
+.wait-row button{flex:1;min-width:0}
+.wait-row .record-title{overflow-wrap:anywhere}
+.message{background:linear-gradient(115deg,var(--panel) 50%,var(--accent-soft))}
+.message blockquote{font:500 18px/1.45 Georgia,serif;max-width:92ch}
+.prep{margin-bottom:16px;padding:13px 16px}
+.prep summary{cursor:pointer;color:var(--accent);font-weight:650}
+.prep progress{width:clamp(56px,12vw,164px);height:10px;margin:0 12px;accent-color:var(--accent)}
+#reviewCount{color:var(--muted);font-size:12px;font-weight:500;display:inline-block}
+.prep p{margin:10px 0}
+.prep label{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:9px 0;cursor:pointer}
+.prep input{accent-color:var(--accent);width:17px;height:17px;flex:none}
+.prep input:checked+span{text-decoration:line-through;color:var(--muted)}
+.prep label .tag{margin-left:auto}
+@media(hover:hover){
+ .record:hover .detail,.nav-link:hover{transform:translateX(3px)}
+ .wait-row:hover,.switch button:hover,.tab:hover{background:var(--accent-soft)}
+ .client-card:hover,.module-card:hover{border-color:var(--accent)}
+ .hero:hover .ribbon{transform:scale(1.08) translateX(-2%)}
+}
+@media(max-width:960px){.ribbon{left:55%;opacity:.5}.metric{padding:10px}.metric .label{font-size:12px}}
+@media(max-width:720px){
+ .welcome{display:grid;grid-template-columns:1fr;width:100%;gap:7px}
+ .finder input{width:100%}.hero.alert{padding:14px}.ribbon{left:60%;right:-10%;opacity:.42}
+ .metric{gap:4px;padding:8px}.metric .label{font-size:11px}.metric .tone{font-size:22px}
+ .meter{width:100%;gap:2px}.meter i{height:4px}
+ .table-card .section-head{flex-wrap:wrap}.switch button{padding:6px 9px}
+ .message blockquote{font-size:16px}.prep label{font-size:12px}.prep label .tag{white-space:normal;max-width:38%}
+ .header-right select{max-width:140px}.prep progress{margin-inline:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ribbon{transition:transform .6s ease}
+ .ribbon i{animation:drift 8s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.17s)}
+ .meter .lit{animation:grow .35s ease-out;transform-origin:left}
+ dialog[open],.message,.lanes,.client-card{animation:appear .22s ease-out}
+ dialog::backdrop{backdrop-filter:blur(4px)}
+ @keyframes drift{to{translate:8px 8px;rotate:12deg}}
+ @keyframes grow{from{transform:scaleX(.2)}}
+ @keyframes appear{from{opacity:.3;transform:translateY(6px)}}
+}

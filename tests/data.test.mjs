@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {records,clients,modules,accessible,actionRecords,clientRecords} from '../data.mjs';
+assert.equal(accessible('manager').length,5);assert.deepEqual(accessible('editor'),['Projects','Clients']);
+assert.equal(new Set(records.map(r=>r.id)).size,records.length);
+assert(records.every(r=>clients.some(c=>c.id===r.client)));
+assert.deepEqual(new Set(clientRecords('sunrise','manager').map(r=>r.module)),new Set(modules));
+assert(actionRecords('editor').every(r=>['Projects','Clients'].includes(r.module)));
+assert(clients.every(c=>c.message&&c.contact&&c.when));
+assert.equal(actionRecords('manager').length,9);
+console.log('All role and cross-app data checks passed.');
